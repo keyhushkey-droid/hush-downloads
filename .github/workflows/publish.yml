@@ -1,0 +1,31 @@
+name: Publish installers
+# Rebuilds the installers from the pieces in /parts and publishes them as a release.
+# The website's download buttons point at releases/latest/download/Hush-Setup.exe and Hush-mac.dmg.
+on:
+  push:
+    branches: [main]
+    paths: ['parts/**', '.github/workflows/publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the installers back together
+        run: |
+          mkdir -p out
+          cat parts/Hush-Setup.exe.part* > out/Hush-Setup.exe
+          cat parts/Hush-mac.dmg.part*   > out/Hush-mac.dmg
+          echo "5e8c77fadd3a5a67c92119ffe599611dbe64a85af59c65f03ce192e4a0d851ea  out/Hush-Setup.exe" > sums.txt
+          echo "a7ab1624e55590cb4183ea9d262d5df3db202b96756adfc8eb2b89e01c98ea87  out/Hush-mac.dmg"   >> sums.txt
+          sha256sum -c sums.txt
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1.0.2 --yes --cleanup-tag 2>/dev/null || true
+          gh release create v1.0.2 out/Hush-Setup.exe out/Hush-mac.dmg --latest \
+            --title "Hush 1.0.2" \
+            --notes "Hush desktop app for Windows and Mac. It opens hushkey.netlify.app in its own window, so it always has the newest features."
