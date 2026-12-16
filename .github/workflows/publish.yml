@@ -18,14 +18,14 @@ jobs:
           mkdir -p out
           cat parts/Hush-Setup.exe.part* > out/Hush-Setup.exe
           cat parts/Hush-mac.dmg.part*   > out/Hush-mac.dmg
-          echo "ef968663995428d0cdf2bdaad00fcba477beaca8b7ad485033cdf34eecb683aa  out/Hush-Setup.exe" > sums.txt
-          echo "31e13570bf8f47a80023a83c0675ad4320c94f298ec41aca48fe9bd7c61914c9  out/Hush-mac.dmg"   >> sums.txt
+          echo "cef2245a8c8400284809645af2292bf4af10bb0a72154ee41a0803b3540eb54a  out/Hush-Setup.exe" > sums.txt
+          echo "2ba7772548e7493f9ef9223fecffdecb6f50bd907bb5ad1a89a4d01f0c5bc2aa  out/Hush-mac.dmg"   >> sums.txt
           sha256sum -c sums.txt
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.0.4 --yes --cleanup-tag 2>/dev/null || true
-          gh release create v1.0.4 out/Hush-Setup.exe out/Hush-mac.dmg --latest \
-            --title "Hush 1.0.4" \
+          gh release delete v1.0.5 --yes --cleanup-tag 2>/dev/null || true
+          gh release create v1.0.5 out/Hush-Setup.exe out/Hush-mac.dmg --latest \
+            --title "Hush 1.0.5" \
             --notes "Hush desktop app for Windows and Mac. It opens hushkey.netlify.app in its own window, so it always has the newest features."
