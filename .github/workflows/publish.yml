@@ -18,14 +18,20 @@ jobs:
           mkdir -p out
           cat parts/Hush-Setup.exe.part* > out/Hush-Setup.exe
           cat parts/Hush-mac.dmg.part*   > out/Hush-mac.dmg
-          echo "cef2245a8c8400284809645af2292bf4af10bb0a72154ee41a0803b3540eb54a  out/Hush-Setup.exe" > sums.txt
-          echo "2ba7772548e7493f9ef9223fecffdecb6f50bd907bb5ad1a89a4d01f0c5bc2aa  out/Hush-mac.dmg"   >> sums.txt
+          echo "30c33f24f4536d22a6a8e19a2c62294b3c87893cfb4618e87f3e542fa595daf8  out/Hush-Setup.exe" > sums.txt
+          echo "e007062e6042af3d128fe16f15546b97c09508d709ff7c2d7356d6af5a1c9e26  out/Hush-mac.dmg"   >> sums.txt
           sha256sum -c sums.txt
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.0.5 --yes --cleanup-tag 2>/dev/null || true
-          gh release create v1.0.5 out/Hush-Setup.exe out/Hush-mac.dmg --latest \
-            --title "Hush 1.0.5" \
-            --notes "Hush desktop app for Windows and Mac. It opens hushkey.netlify.app in its own window, so it always has the newest features."
+          gh release delete v1.0.6 --yes --cleanup-tag 2>/dev/null || true
+          gh release create v1.0.6 out/Hush-Setup.exe out/Hush-mac.dmg --latest \
+            --title "Hush 1.0.6 (security update)" \
+            --notes "Hush desktop app for Windows and Mac. It opens hushkey.netlify.app in its own window, so it always has the newest features.
+
+          1.0.6 is a security update: a newer, supported Electron with the latest Chromium security fixes, and a more locked-down app. Everyone should update.
+
+          Check your download is genuine (SHA-256):
+          - Hush-Setup.exe: 30c33f24f4536d22a6a8e19a2c62294b3c87893cfb4618e87f3e542fa595daf8
+          - Hush-mac.dmg: e007062e6042af3d128fe16f15546b97c09508d709ff7c2d7356d6af5a1c9e26"
